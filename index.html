@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3d1e">
+  <title>LUYI FOOTBALL SOCCER v5.6</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #06140b;
+      color: #fff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #game-container { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    /* HUD */
+    #hud {
+      position: fixed; top: 10px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      pointer-events: none; z-index: 10;
+    }
+    .badge {
+      background: rgba(8, 22, 13, 0.82);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 10px;
+      padding: 6px 12px;
+      backdrop-filter: blur(6px);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 10px;
+      pointer-events: auto;
+    }
+    .score { font-size: 18px; letter-spacing: 1px; color: #ffd700; }
+    .fps { color: #67ff9a; font-variant-numeric: tabular-nums; }
+    select {
+      background: #102a1a; color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 6px; padding: 3px 6px; font-size: 12px; font-weight: 600;
+    }
+
+    /* Overlay menu / erreur */
+    #overlay {
+      position: fixed; inset: 0; z-index: 20;
+      background: radial-gradient(circle at center, rgba(16, 56, 30, 0.88), rgba(4, 12, 7, 0.96));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px;
+    }
+    #overlay h1 {
+      font-size: clamp(26px, 5vw, 48px);
+      letter-spacing: 2px;
+      color: #ffd700;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    }
+    #overlay .version {
+      margin-top: 4px; font-size: 13px; letter-spacing: 3px;
+      color: #8fffb3; text-transform: uppercase;
+    }
+    #overlay .specs {
+      margin: 14px 0 22px; font-size: 13px; color: #d8e8dc;
+      max-width: 520px; line-height: 1.5;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #ffd700, #e6a800);
+      color: #0b1d11; border: none; border-radius: 999px;
+      padding: 12px 34px; font-size: 16px; font-weight: 800;
+      letter-spacing: 1px; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 215, 0, 0.35);
+    }
+    button.primary:active { transform: scale(0.97); }
+    .error-box {
+      border: 1px solid #ff5c5c; background: rgba(60, 10, 10, 0.85);
+      padding: 16px 20px; border-radius: 12px; color: #ffd4d4; max-width: 440px;
+    }
+
+    /* Avertissement mode portrait */
+    #rotate-hint {
+      display: none;
+      position: fixed; inset: 0; z-index: 50;
+      background: #06140b;
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+    }
+    @media (orientation: portrait) and (max-width: 900px) {
+      #rotate-hint { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <div id="hud">
+    <div class="badge">
+      <span>LUYI</span>
+      <span class="score" id="score">0 - 0</span>
+      <span>ADV</span>
+      <span id="clock">00:00</span>
+    </div>
+    <div class="badge">
+      <label for="quality">Qualité</label>
+      <select id="quality">
+        <option value="ultra">Ultra HD</option>
+        <option value="hd" selected>HD</option>
+        <option value="fluide">Fluide</option>
+      </select>
+      <span class="fps" id="fps">60 FPS</span>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <h1>LUYI FOOTBALL SOCCER</h1>
+    <div class="version">Version 5.6 · WebGL 3D HD Exclusif</div>
+    <p class="specs">
+      Mode paysage hors ligne · Préréglages Ultra HD / HD / Fluide · Compteur FPS en temps réel · M
