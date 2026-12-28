@@ -1,26 +1,17 @@
 {
-  "name": "LUYI FOOTBALL SOCCER",
-  "short_name": "LUYI Soccer",
-  "description": "Jeu de football 3D WebGL HD en mode paysage (v5.6)",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "landscape",
   "background_color": "#06140b",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Luyi football soccer (LFS)",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "LFS",
+  "start_url": "/",
   "theme_color": "#06140b",
+  "description": "jeu de football 3D webGL HD en mode paysage (v5.6).",
   "lang": "fr",
-  "icons": [
-    {
-      "src": "./icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+  "categories": [
+    "games",
+    "sports"
   ]
 }
