@@ -4,7 +4,7 @@
   "description": "Jeu de football 3D WebGL HD en mode paysage (v5.6)",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "landscape",
   "background_color": "#06140b",
   "theme_color": "#06140b",
