@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!DOCTYPE html><<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0b3d1e">
+  <link rel="manifest" href="./manifest.json"">
   <title>LUYI FOOTBALL SOCCER v5.6</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
@@ -87,7 +87,7 @@
       #rotate-hint { display: flex; }
     }
   </style>
-</head>
+</head>  
 <body>
   <div id="game-container"></div>
 
@@ -114,3 +114,10 @@
     <div class="version">Version 5.6 · WebGL 3D HD Exclusif</div>
     <p class="specs">
       Mode paysage hors ligne · Préréglages Ultra HD / HD / Fluide · Compteur FPS en temps réel · M
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
